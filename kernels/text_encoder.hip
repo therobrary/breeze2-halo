@@ -220,8 +220,9 @@ static int lt_gemm_bf16_nt(hipblasLtHandle_t lt, hipStream_t stream,
 }  // namespace
 
 struct TextEncoderState {
+    HaloStFile embed_st;
+    const uint16_t* embed_mmap = nullptr;  // [262158, 1152] BF16 demand-paged via mmap
     std::vector<void*> owned;
-    std::vector<uint16_t> embed_cpu;  // [262158, 1152] BF16 raw bits on CPU (~604 MB)
     TeLayer layers[kLayers];
     hip_bfloat16* final_norm = nullptr;
     TeW8Linear proj;
@@ -256,17 +257,21 @@ struct TextEncoderState {
     }
 
     bool load(const char* safetensors_path) {
-        HaloStFile st;
-        if (!st.open_file(safetensors_path)) {
+        if (!embed_st.open_file(safetensors_path)) {
             std::fprintf(stderr, "[breeze-te] failed to open %s\n", safetensors_path);
             return false;
         }
-        // Copy embed_tokens to CPU RAM
-        embed_cpu.resize(static_cast<size_t>(kVocab) * kHidden);
-        if (!st.copy_host("text_encoder.embed_tokens.weight", embed_cpu.data(), embed_cpu.size() * sizeof(uint16_t))) {
-            std::fprintf(stderr, "[breeze-te] missing text_encoder.embed_tokens.weight\n");
+        HaloStFile& st = embed_st;
+        // Demand-page embed_tokens directly from mmap (zero eager copy into RAM!)
+        const auto* emb_meta = st.find("text_encoder.embed_tokens.weight");
+        const size_t emb_bytes = static_cast<size_t>(kVocab) * kHidden * sizeof(uint16_t);
+        if (!emb_meta || emb_meta->off1 - emb_meta->off0 != emb_bytes) {
+            std::fprintf(stderr, "[breeze-te] missing or wrong-size text_encoder.embed_tokens.weight\n");
             return false;
         }
+        embed_mmap = reinterpret_cast<const uint16_t*>(st.data_base + emb_meta->off0);
+        // Advise kernel to only fault in pages we actually touch (no sequential readahead on 604 MB table)
+        madvise(st.mapped, st.file_sz, MADV_RANDOM);
         for (int i = 0; i < kLayers; ++i) {
             const std::string p = "text_encoder.layers." + std::to_string(i);
             auto& L = layers[i];
@@ -326,7 +331,7 @@ struct TextEncoderState {
         for (int s = 0; s < seq_len; ++s) {
             int tid = token_ids[s];
             if (tid < 0 || tid >= kVocab) tid = 0;
-            const uint16_t* src = embed_cpu.data() + static_cast<size_t>(tid) * kHidden;
+            const uint16_t* src = embed_mmap + static_cast<size_t>(tid) * kHidden;
             hip_bfloat16* dst = h_emb.data() + static_cast<size_t>(s) * kHidden;
             for (int c = 0; c < kHidden; ++c) {
                 hip_bfloat16 raw;
