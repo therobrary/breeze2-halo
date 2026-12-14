@@ -1,0 +1,98 @@
+{
+  "service": "audio-breeze-tts (audiocpp breeze-tts-2-q8_0.gguf)",
+  "ready": {
+    "status": "ready",
+    "generation": {
+      "breeze-tts-2": "resident"
+    }
+  },
+  "host_before": {
+    "mem_available_gib": 25.489,
+    "swap_used_bytes": 0,
+    "gtt_used_gib": 21.71,
+    "gtt_free_gib": 26.29
+  },
+  "host_after": {
+    "mem_available_gib": 25.416,
+    "swap_used_bytes": 0,
+    "gtt_used_gib": 21.834,
+    "gtt_free_gib": 26.166
+  },
+  "results": [
+    {
+      "id": "short_saved_voice",
+      "status": 200,
+      "wall_s": 4.934,
+      "rtf": 0.9345,
+      "speed_x": 1.07,
+      "wav_path": "/mnt/fastprimary/audio-apps/breeze2-halo-stage/baseline/audiocpp_q8_0_short_saved_voice.wav",
+      "sample_rate": 24000,
+      "channels": 1,
+      "sampwidth": 2,
+      "frames": 126720,
+      "duration_s": 5.28,
+      "rms": 0.04849,
+      "peak": 0.35425,
+      "hf_gt6k_first10s": 0.01996,
+      "hf_gt6k_last10s": 0.01996,
+      "sha256": "a1720d86f57375f2897ce63364568d0d7059abd15d056d6e7b0ed4400b9bde6e",
+      "bytes": 253484,
+      "host_after": {
+        "mem_available_gib": 25.46,
+        "swap_used_bytes": 0,
+        "gtt_used_gib": 21.725,
+        "gtt_free_gib": 26.275
+      }
+    },
+    {
+      "id": "design_cfg",
+      "status": 200,
+      "wall_s": 9.472,
+      "rtf": 0.8338,
+      "speed_x": 1.199,
+      "wav_path": "/mnt/fastprimary/audio-apps/breeze2-halo-stage/baseline/audiocpp_q8_0_design_cfg.wav",
+      "sample_rate": 24000,
+      "channels": 1,
+      "sampwidth": 2,
+      "frames": 272640,
+      "duration_s": 11.36,
+      "rms": 0.07961,
+      "peak": 0.48267,
+      "hf_gt6k_first10s": 0.0053,
+      "hf_gt6k_last10s": 0.00451,
+      "sha256": "7fea403d02f711b1f0aa328ef2515abf9e3c65599aeb5e69ef103cc603dfe8d7",
+      "bytes": 545324,
+      "host_after": {
+        "mem_available_gib": 25.439,
+        "swap_used_bytes": 0,
+        "gtt_used_gib": 21.725,
+        "gtt_free_gib": 26.275
+      }
+    },
+    {
+      "id": "long_saved_voice",
+      "status": 200,
+      "wall_s": 51.297,
+      "rtf": 0.8772,
+      "speed_x": 1.14,
+      "wav_path": "/mnt/fastprimary/audio-apps/breeze2-halo-stage/baseline/audiocpp_q8_0_long_saved_voice.wav",
+      "sample_rate": 24000,
+      "channels": 1,
+      "sampwidth": 2,
+      "frames": 1403520,
+      "duration_s": 58.48,
+      "rms": 0.03676,
+      "peak": 0.65573,
+      "hf_gt6k_first10s": 0.01993,
+      "hf_gt6k_last10s": 0.037,
+      "sha256": "e0c7defda0f70d4bdddf68f085a05f0821f8fdd49e3bf16a86dee8ec6fbe67ff",
+      "bytes": 2807084,
+      "host_after": {
+        "mem_available_gib": 25.416,
+        "swap_used_bytes": 0,
+        "gtt_used_gib": 21.834,
+        "gtt_free_gib": 26.166
+      }
+    }
+  ]
+}

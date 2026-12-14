@@ -1,0 +1,70 @@
+{
+  "profile": "breeze2-hp",
+  "ready": {
+    "engine": "breeze2-halo",
+    "generation": {
+      "breeze-tts-2": "resident"
+    },
+    "profile": "breeze2-hp",
+    "status": "ready"
+  },
+  "voices": 9,
+  "results": [
+    {
+      "id": "short_saved_voice",
+      "status": 200,
+      "wall_s": 3.982,
+      "rtf": 0.6818,
+      "speed_x": 1.467,
+      "wav_path": "/mnt/fastprimary/audio-apps/breeze2-halo-stage/e2e_out/breeze2_hp_short_saved_voice.wav",
+      "sample_rate": 24000,
+      "duration_s": 5.84,
+      "rms": 0.05077,
+      "peak": 0.37744,
+      "hf_gt6k_first10s": 0.02044,
+      "hf_gt6k_last10s": 0.02044,
+      "sha256": "6b58f8585ce6bcea1c44cdb4572882e07d00fc74110448084b5d65f6ff6131bf",
+      "bytes": 280364
+    },
+    {
+      "id": "design_cfg",
+      "status": 200,
+      "wall_s": 6.743,
+      "rtf": 0.602,
+      "speed_x": 1.661,
+      "wav_path": "/mnt/fastprimary/audio-apps/breeze2-halo-stage/e2e_out/breeze2_hp_design_cfg.wav",
+      "sample_rate": 24000,
+      "duration_s": 11.2,
+      "rms": 0.06954,
+      "peak": 0.45996,
+      "hf_gt6k_first10s": 0.02109,
+      "hf_gt6k_last10s": 0.02017,
+      "sha256": "14ed5e71975917f3c6833330367be4524c670e8608c67e2877d812b3a3c52964",
+      "bytes": 537644
+    },
+    {
+      "id": "long_saved_voice",
+      "status": 200,
+      "wall_s": 32.074,
+      "rtf": 0.6364,
+      "speed_x": 1.571,
+      "wav_path": "/mnt/fastprimary/audio-apps/breeze2-halo-stage/e2e_out/breeze2_hp_long_saved_voice.wav",
+      "sample_rate": 24000,
+      "duration_s": 50.4,
+      "rms": 0.02514,
+      "peak": 0.5278,
+      "hf_gt6k_first10s": 0.02289,
+      "hf_gt6k_last10s": 0.04788,
+      "sha256": "c9945dd3274bce38a3bb9a01eb2dfa34d0c10a4b0898764a40895f790f2add89",
+      "bytes": 2419244
+    }
+  ],
+  "stream": {
+    "status": 200,
+    "ttfa_ms": 407.4,
+    "total_s": 4.148,
+    "audio_s": 5.84,
+    "speed_x": 1.408,
+    "pcm_bytes": 280320
+  }
+}
